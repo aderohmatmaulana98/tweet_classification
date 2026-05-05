@@ -16,14 +16,15 @@ This repository contains a production-ready pipeline for classifying tweets into
 ## 🛠️ Technical Features
 - **Mixed Precision Training (FP16)**: Reduces VRAM usage by ~50% and speeds up training using `torch.amp`.
 - **Gradient Accumulation**: Enables effective larger batch sizes (e.g., 32) on limited VRAM (4GB-6GB).
-- **Inverse Frequency Class Weighting**: Combats dataset imbalance by penalizing errors on minority classes more heavily.
-- **Early Stopping**: Monitors Validation F1-Macro to prevent overfitting.
-- **Custom Tokenization**: Utilizes the specialized BERTweet tokenizer with `normalization=True` for handling tweet-specific artifacts (emojis, @users, URLs).
+- **Class Balancing (Oversampling)**: Automatically balances training data by oversampling minority classes (e.g., arts_&_culture) to match the majority class size.
+- **Robust JSON Parsing**: Handles concatenated JSON objects and non-standard formatting in dataset files.
+- **Early Stopping**: Monitors Validation F1-Macro with a patience of 5 epochs to prevent overfitting.
+- **Custom Tokenization**: Utilizes the specialized BERTweet tokenizer with normalization for handling tweet-specific artifacts (emojis, @users, URLs).
 
 ## 📁 Project Structure
-- `config.py`: Centralized hyperparameters and path configurations.
-- `dataset_loader.py`: Custom PyTorch Dataset handling newline-delimited JSON and tokenization logic.
-- `train.py`: Main training loop with evaluation and checkpoint saving.
+- `config.py`: Centralized hyperparameters, paths, and balancing toggles.
+- `dataset_loader.py`: Custom PyTorch Dataset with robust loading and oversampling logic.
+- `train.py`: Optimized training loop with FP16 support and detailed metrics reporting.
 - `inference.py`: Production script for real-time predictions with probability mapping.
 - `requirements.txt`: Full dependency list with CUDA-optimized PyTorch.
 
@@ -46,7 +47,7 @@ This repository contains a production-ready pipeline for classifying tweets into
    ```
 
 ## 🏋️ Training the Model
-Adjust hyperparameters in `config.py` if needed, then run:
+Adjust hyperparameters in `config.py` (including `OVERSAMPLE = True`), then run:
 ```bash
 python train.py
 ```
@@ -67,9 +68,10 @@ python inference.py
 ```
 
 ## 📊 Latest Performance Metrics
-- **Test Accuracy**: ~90.39%
-- **F1-Macro**: ~0.8140
-- **Best Performance**: Sports & Gaming (F1 ~0.96)
+- **Test Accuracy**: 90.57%
+- **F1-Macro**: 0.7917
+- **Best Performance**: Sports & Gaming (F1 0.9740), Pop Culture (F1 0.9242)
+- **Status**: Stable across all classes after balancing.
 
 ## 📝 License
 This project is for educational and research purposes.

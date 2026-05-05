@@ -159,10 +159,10 @@ def main():
     # ----- Dataset -----
     print("📂 Loading datasets...")
     train_dataset = TweetDataset(
-        config.TRAIN_PATH, tokenizer, config.LABEL2ID, config.MAX_LENGTH
+        config.TRAIN_PATH, tokenizer, config.LABEL2ID, config.MAX_LENGTH, oversample=config.OVERSAMPLE
     )
     test_dataset = TweetDataset(
-        config.TEST_PATH, tokenizer, config.LABEL2ID, config.MAX_LENGTH
+        config.TEST_PATH, tokenizer, config.LABEL2ID, config.MAX_LENGTH, oversample=False
     )
     print(f"   Train: {len(train_dataset)} samples")
     print(f"   Test:  {len(test_dataset)} samples")
@@ -184,7 +184,11 @@ def main():
     )
 
     # ----- Class Weights -----
-    class_weights = compute_class_weights(config.TRAIN_PATH, config.LABEL2ID, device)
+    if config.OVERSAMPLE:
+        # If we already oversampled, we don't need additional weighting
+        class_weights = torch.ones(config.NUM_LABELS).to(device)
+    else:
+        class_weights = compute_class_weights(config.TRAIN_PATH, config.LABEL2ID, device)
 
     # ----- Model -----
     print("🧠 Loading BERTweet model...")

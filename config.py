@@ -43,6 +43,7 @@ WEIGHT_DECAY = 0.1
 EPOCHS = 15
 WARMUP_RATIO = 0.1
 MAX_GRAD_NORM = 1.0
+OVERSAMPLE = True             # Balance classes by oversampling minority classes
 
 # ============================================================
 # Optimization for Low VRAM

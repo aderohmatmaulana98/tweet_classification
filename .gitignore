@@ -1,0 +1,24 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Model Output & Checkpoints (Ukurannya besar, sebaiknya tidak di-push)
+output/
+
+# Distribution / Data
+dataset/*.json
+training_history.json
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Environment Variables
+.env
